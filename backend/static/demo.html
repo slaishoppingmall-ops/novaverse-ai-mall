@@ -1,0 +1,18 @@
+<!doctype html><meta charset="utf-8">
+<h1>NovaVerse Demo</h1>
+<button id="outfit">Get Outfit</button>
+<pre id="out"></pre>
+<audio id="audio" controls></audio>
+<script>
+async function post(url, body){ 
+  const r = await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  return r.json();
+}
+document.getElementById('outfit').onclick = async () => {
+  const selfie = location.origin + '/static/selfies/me.png';
+  const outfit = await post('/cloth/outfit',{selfie_url:selfie,vibe:'streetwear',budget:120});
+  out.textContent = JSON.stringify(outfit,null,2);
+  const tts = await post('/beauty/instructor',{steps_text:'Peach blush high, bronze lids, coral lip.'});
+  document.getElementById('audio').src = tts.audio_url;
+};
+</script>
